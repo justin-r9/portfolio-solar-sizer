@@ -1,5 +1,6 @@
 import type { CalculatorState } from "@/hooks/useCalculator";
 import { Appliance } from "@/lib/validations/appliance";
+import { useEffect, useState } from "react";
 
 interface PrintManifestProps {
     state: CalculatorState;
@@ -8,8 +9,12 @@ interface PrintManifestProps {
 export function PrintManifest({ state }: PrintManifestProps) {
     const { appliances, result } = state;
     const date = new Date().toLocaleDateString("en-NG", { year: 'numeric', month: 'long', day: 'numeric' });
-    const refDate = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-    const refId = `IYI-${refDate}-${Math.random().toString(16).substr(2, 6).toUpperCase()}`;
+    const [refId, setRefId] = useState("");
+
+    useEffect(() => {
+        const refDate = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+        setRefId(`IYI-${refDate}-${Math.random().toString(16).substr(2, 6).toUpperCase()}`);
+    }, []);
 
     // Recalculate totals for display just in case
     const totalRunning = appliances.reduce((sum: number, app: Appliance) => sum + (app.watts * app.quantity), 0);

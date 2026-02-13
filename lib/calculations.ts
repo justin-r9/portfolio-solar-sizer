@@ -31,6 +31,17 @@ export function calculateSystemSize(appliances: Appliance[]): SystemResult {
     // ------------------------------------------------------------------------
     const total_running_watts = appliances.reduce((sum, app) => sum + (app.watts * app.quantity), 0);
 
+    if (total_running_watts === 0) {
+        return {
+            total_running_watts: 0,
+            max_surge_watts: 0,
+            total_daily_wh: 0,
+            inverter: { rating_kva: 0, voltage: 24, type: "N/A", rationale: "No Load Detected." },
+            battery: { total_capacity_ah: 0, count: 0, voltage: 12, rating_ah: 200, rationale: "No Load Detected." },
+            panels: { count: 0, rating_w: 450, total_w: 0, rationale: "No Load Detected." }
+        };
+    }
+
     // Find item with highest individual surge
     let max_surge_item_watts = 0;
     let max_surge_item_running = 0;
