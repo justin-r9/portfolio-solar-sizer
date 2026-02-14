@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Iyidobi System Sizer ⚡
 
-## Getting Started
+> **Industrial-Grade Solar Load Calculator**
+>
+> A high-precision, client-side engineering tool designed for the Nigerian solar market. Unlike typical lead-gen calculators, this tool prioritizes "Raw Engineering Power" with a physics-based engine and a transient, zero-footprint architecture.
 
-First, run the development server:
+![Project Status](https://img.shields.io/badge/Status-Production-success)
+![Vercel](https://img.shields.io/badge/Deployed-Vercel-black)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🏗️ Tech Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+-   **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
+-   **Language:** [TypeScript](https://www.typescriptlang.org/)
+-   **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+-   **Validation:** [Zod](https://zod.dev/)
+-   **Icons:** [Lucide React](https://lucide.dev/)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Key Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Zero-Footprint Architecture
+The application runs entirely in **transient memory**. No database, no `localStorage`, no cookies. This ensures absolute privacy on shared devices and seamless session resets.
 
-## Learn More
+### 2. "Ghost Receipt" Print Strategy 🖨️
+Press `Ctrl+P` to witness the transformation. The vibrant, Neo-Brutalist UI vanishes, replaced by a **Stark Engineering Manifest**. This print-optimized view serves as an official technical specification suitable for installation quotes.
+-   Includes a unique **REF ID** (e.g., `IYI-20260214-A7B2`).
+-   Appends full **Engineering Rationale** for Inverter, Battery, and Panel choices.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Real-Time Physics Engine
+Complex sizing algorithms run instantly on the client:
+-   **Inverter:** Dual-threshold sizing (Continuous Load vs. Surge/2.0).
+-   **Batteries:** Hybrid constraint logic (Energy Capacity vs. Discharge Amperage) with C-Rate limits.
+-   **Solar:** Recovery method based on daily Wh and 5.0 peak sun hours.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Neo-Brutalist Design System
+Aesthetic directive: *"Don't make it look like a startup. Make it look like a generator control panel."*
+-   High-Volt Yellow (`#FFDE00`) & Error Red (`#FF4D4D`).
+-   Hard shadows, heavy borders, and monospaced typography.
+-   Tactile interaction feedback.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🚀 Getting Started
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Prerequisites
+-   Node.js 18+
+-   npm / yarn / pnpm
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Installation
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/YOUR_USERNAME/iyidobi-solar-sizer.git
+    cd iyidobi-solar-sizer
+    ```
+
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+
+4.  Open [http://localhost:3000](http://localhost:3000) with your browser.
+
+---
+
+## 📂 Project Brief / Case Study
+
+**Objective:**
+The goal was to engineer a high-precision, industrial-grade solar load calculator for the Nigerian market that eliminates the need for technical consultation calls by empowering users to accurately size inverters, batteries, and panels themselves.
+
+**Constraint:**
+The tool needed to function entirely in transient memory (zero database or localStorage) for privacy on shared devices, while generating an official "Engineering Manifest" via a custom print-to-PDF styling engine.
