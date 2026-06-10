@@ -1,13 +1,15 @@
 import { SystemResult } from "@/lib/calculations";
-import { ArrowRight, Printer, Info, X } from "lucide-react";
+import { ArrowRight, Printer, Info, X, Bookmark } from "lucide-react";
 import { useState } from "react";
+import { Appliance } from "@/lib/validations/appliance";
 
 interface ResultsDashProps {
     result: SystemResult | null;
     appliancesCount: number;
+    appliances: Appliance[];
 }
 
-export function ResultsDash({ result, appliancesCount }: ResultsDashProps) {
+export function ResultsDash({ result, appliancesCount, appliances }: ResultsDashProps) {
     const [showLogic, setShowLogic] = useState(false);
 
     // Default values if no result
@@ -20,9 +22,7 @@ export function ResultsDash({ result, appliancesCount }: ResultsDashProps) {
 
     // Calculate Parallel Strings for Battery display
     // Total Capacity Ah vs Rating Ah
-    const batteryStringConfig = result ?
-        (result.battery.total_capacity_ah / result.battery.rating_ah)
-        : 1;
+    // Total Capacity Ah vs Rating Ah
     // Wait, total_capacity_ah in calculation was total batteries * 200.
     // So "50Ah" would be wrong.
     // Let's use count.
@@ -32,8 +32,28 @@ export function ResultsDash({ result, appliancesCount }: ResultsDashProps) {
         window.print();
     };
 
+    const handleSave = () => {
+        if (!result || appliances.length === 0) return;
+        try {
+            const savedStr = localStorage.getItem('iyidobi_saved_quotes');
+            const quotes = savedStr ? JSON.parse(savedStr) : [];
+            const newQuote = {
+                id: Date.now().toString(),
+                name: `${inverterSize}kVA System (${appliancesCount} Items)`,
+                date: new Date().toLocaleDateString(),
+                result,
+                appliances
+            };
+            quotes.push(newQuote);
+            localStorage.setItem('iyidobi_saved_quotes', JSON.stringify(quotes));
+            alert('Quote saved successfully! You can view it from the Saved Quotes menu.');
+        } catch (e) {
+            console.error('Failed to save quote', e);
+        }
+    };
+
     return (
-        <div className="sticky top-24">
+        <div className="sticky top-24 tour-step-results">
             <div className="bg-white border-2 border-foreground shadow-hard-lg rounded-lg overflow-hidden flex flex-col">
 
                 {/* Header */}
@@ -101,24 +121,51 @@ export function ResultsDash({ result, appliancesCount }: ResultsDashProps) {
                             </div>
                         </div>
                     </div>
+
+                    {/* Human-Readable Explanations */}
+                    {result && totalLoad > 0 && (
+                        <div className="mt-8 space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
+                            <div className="bg-primary/10 border-l-4 border-primary p-3 text-sm text-foreground/80 font-medium leading-relaxed">
+                                🔋 This battery setup holds enough usable energy to power your <strong>entire listed load</strong> continuously for about <strong>{((result.battery.count / (result.inverter.voltage / 12)) * 200 * result.inverter.voltage * 0.5 / totalLoad).toFixed(1)} hours</strong> straight without any sunlight.
+                            </div>
+                            <div className="bg-surface border-l-4 border-foreground p-3 text-sm text-foreground/80 font-medium leading-relaxed">
+                                ⚡ Your inverter is safely sized at <strong>{inverterSize}kVA</strong> to comfortably handle the sudden power surge when your heaviest appliances turn on.
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 {/* Footer Controls */}
                 <div className="p-4 bg-white border-t-2 border-foreground flex flex-col gap-3">
                     <button
-                        onClick={() => setShowLogic(!showLogic)}
-                        className="w-full bg-surface border-2 border-foreground text-foreground py-3 font-bold uppercase tracking-wider hover:bg-white transition-colors shadow-hard-sm active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-2 group cursor-pointer text-sm"
+                        onClick={() => window.location.href = '/marketplace'}
+                        className="w-full bg-primary border-2 border-foreground text-foreground py-4 font-bold uppercase tracking-wider hover:bg-yellow-400 transition-colors shadow-hard active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-2 group cursor-pointer text-lg"
                     >
-                        <Info className="w-4 h-4" />
-                        {showLogic ? "Hide Logic" : "Show Logic"}
+                        Get Quotes Near Me <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                     </button>
 
-                    <button
-                        onClick={handlePrint}
-                        className="w-full py-3 bg-foreground text-white font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors shadow-hard active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-2 group cursor-pointer"
-                    >
-                        <Printer className="w-4 h-4" /> Print Results
-                    </button>
+                    <div className="grid grid-cols-2 gap-3">
+                        <button
+                            onClick={() => setShowLogic(!showLogic)}
+                            className="w-full bg-surface border-2 border-foreground text-foreground py-3 font-bold uppercase tracking-wider hover:bg-white transition-colors shadow-hard-sm active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-2 group cursor-pointer text-sm"
+                        >
+                            <Info className="w-4 h-4" />
+                            {showLogic ? "Hide Logic" : "Show Logic"}
+                        </button>
+
+                        <button
+                            onClick={handlePrint}
+                            className="w-full py-3 bg-foreground text-white font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors shadow-hard-sm active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-2 group cursor-pointer text-sm"
+                        >
+                            <Printer className="w-4 h-4" /> Print Results
+                        </button>
+                        <button
+                            onClick={handleSave}
+                            className="col-span-2 w-full py-3 bg-white text-foreground border-2 border-foreground font-bold uppercase tracking-wider hover:bg-surface transition-colors shadow-hard-sm active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-2 group cursor-pointer text-sm"
+                        >
+                            <Bookmark className="w-4 h-4" /> Save Quote
+                        </button>
+                    </div>
                 </div>
 
                 {/* Logic Panel overlay */}

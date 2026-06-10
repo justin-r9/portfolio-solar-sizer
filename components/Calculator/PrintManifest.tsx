@@ -13,12 +13,11 @@ export function PrintManifest({ state }: PrintManifestProps) {
 
     useEffect(() => {
         const refDate = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-        setRefId(`IYI-${refDate}-${Math.random().toString(16).substr(2, 6).toUpperCase()}`);
+        setTimeout(() => setRefId(`IYI-${refDate}-${Math.random().toString(16).substr(2, 6).toUpperCase()}`), 0);
     }, []);
 
     // Recalculate totals for display just in case
     const totalRunning = appliances.reduce((sum: number, app: Appliance) => sum + (app.watts * app.quantity), 0);
-    const totalSurge = appliances.reduce((sum: number, app: Appliance) => sum + (app.surge_watts * app.quantity), 0); // Crude total surge sum for list
 
     return (
         <div className="hidden print:block bg-white text-black font-mono p-8 max-w-[210mm] mx-auto min-h-screen">
@@ -97,7 +96,7 @@ export function PrintManifest({ state }: PrintManifestProps) {
                             <div className="text-3xl font-black">{result.inverter.rating_kva} kVA</div>
                             <div className="text-sm font-bold mt-1">{result.inverter.voltage}V Hybrid Pure Sine Wave</div>
                             <div className="mt-2 text-xs border-t border-black pt-2 italic">
-                                "{result.inverter.rationale.split('\n')[2]}"
+                                &quot;{result.inverter.rationale.split('\n')[2]}&quot;
                             </div>
                         </div>
 

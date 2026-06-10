@@ -15,7 +15,19 @@ export function StickyHeader() {
                         <span className="text-sm font-normal ml-1 opacity-70 font-body">v1.0</span>
                     </h1>
                 </Link>
-                <div className="hidden md:flex items-center gap-2">
+                <div className="hidden md:flex items-center gap-4">
+                    <Link href="/saved-quotes" className="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-1 cursor-pointer border-b-2 border-transparent hover:border-primary">
+                        💾 Saved Quotes
+                    </Link>
+                    <button 
+                        onClick={() => {
+                            localStorage.removeItem('iyidobi_tour_seen');
+                            window.location.href = '/calculator';
+                        }}
+                        className="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-1 cursor-pointer"
+                    >
+                        ❓ Help / Replay Tour
+                    </button>
                     <div className="bg-surface border-2 border-foreground px-3 py-1 text-xs font-bold uppercase shadow-hard-sm">
                         System Online
                     </div>

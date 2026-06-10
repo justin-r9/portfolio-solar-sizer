@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   description: "Professional Solar Load Calculator",
 };
 
+import { CalculatorProvider } from "@/hooks/useCalculator";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -35,7 +37,9 @@ export default function RootLayout({
           inter.variable
         )}
       >
-        {children}
+        <CalculatorProvider>
+          {children}
+        </CalculatorProvider>
       </body>
     </html>
   );

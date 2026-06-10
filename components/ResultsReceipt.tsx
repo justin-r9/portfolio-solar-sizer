@@ -5,10 +5,9 @@ import { NeoButton } from "./ui/NeoButton";
 
 interface ResultsReceiptProps {
     result: SystemResult | null;
-    saved: boolean;
 }
 
-export function ResultsReceipt({ result, saved }: ResultsReceiptProps) {
+export function ResultsReceipt({ result }: ResultsReceiptProps) {
     if (!result) return (
         <NeoCard className="h-full flex items-center justify-center p-12 text-center opacity-50 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')]">
             <div>
@@ -31,7 +30,7 @@ export function ResultsReceipt({ result, saved }: ResultsReceiptProps) {
                     <div className="flex justify-between items-start mb-6">
                         <div>
                             <h2 className="text-3xl font-bold uppercase tracking-tighter">Summary</h2>
-                            <p className="font-mono text-xs text-foreground/60 mt-1">ID: #SYS-{Math.floor(Math.random() * 10000)}</p>
+                            <p className="font-mono text-xs text-foreground/60 mt-1">ID: #SYS-{Math.floor(result.total_daily_wh % 10000)}</p>
                         </div>
                     </div>
 

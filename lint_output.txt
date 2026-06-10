@@ -1,0 +1,140 @@
+
+> solar@0.1.0 lint
+> eslint
+
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/app/calculator/page.tsx
+   4:10  warning  'CalculatorProvider' is defined but never used            @typescript-eslint/no-unused-vars
+  13:10  warning  'Appliance' is defined but never used                     @typescript-eslint/no-unused-vars
+  24:9   warning  'handleAddCustomLoad' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/app/marketplace/page.tsx
+  80:31  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/app/page.tsx
+   3:10   warning  'NeoButton' is defined but never used                                   @typescript-eslint/no-unused-vars
+  43:133  error    Comments inside children section of tag should be placed inside braces  react/jsx-no-comment-textnodes
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/app/saved-quotes/page.tsx
+  28:17  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/app/saved-quotes/page.tsx:28:17
+  26 |         if (savedStr) {
+  27 |             try {
+> 28 |                 setQuotes(JSON.parse(savedStr));
+     |                 ^^^^^^^^^ Avoid calling setState() directly within an effect
+  29 |             } catch (e) {
+  30 |                 console.error(e);
+  31 |             }  react-hooks/set-state-in-effect
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/ApplianceForm.tsx
+  43:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  84:95  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Calculator/ApplianceCard.tsx
+  4:116  warning  'Mic' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Calculator/OnboardingTour.tsx
+  12:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Calculator/OnboardingTour.tsx:12:13
+  10 |         const hasSeenTour = localStorage.getItem('iyidobi_tour_seen');
+  11 |         if (!hasSeenTour) {
+> 12 |             setRun(true);
+     |             ^^^^^^ Avoid calling setState() directly within an effect
+  13 |             localStorage.setItem('iyidobi_tour_seen', 'true');
+  14 |         }
+  15 |     }, []);  react-hooks/set-state-in-effect
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Calculator/PrintManifest.tsx
+   16:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Calculator/PrintManifest.tsx:16:9
+  14 |     useEffect(() => {
+  15 |         const refDate = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+> 16 |         setRefId(`IYI-${refDate}-${Math.random().toString(16).substr(2, 6).toUpperCase()}`);
+     |         ^^^^^^^^ Avoid calling setState() directly within an effect
+  17 |     }, []);
+  18 |
+  19 |     // Recalculate totals for display just in case  react-hooks/set-state-in-effect
+   21:11  warning  'totalSurge' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  100:33  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react/no-unescaped-entities
+  100:76  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react/no-unescaped-entities
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Calculator/ResultsDash.tsx
+   8:17  error    Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  24:11  warning  'batteryStringConfig' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Marketplace/MarketplaceTour.tsx
+  11:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Marketplace/MarketplaceTour.tsx:11:13
+   9 |         const hasSeenTour = localStorage.getItem('iyidobi_marketplace_tour_seen');
+  10 |         if (!hasSeenTour) {
+> 11 |             setRun(true);
+     |             ^^^^^^ Avoid calling setState() directly within an effect
+  12 |             localStorage.setItem('iyidobi_marketplace_tour_seen', 'true');
+  13 |         }
+  14 |     }, []);  react-hooks/set-state-in-effect
+  22:53  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    react/no-unescaped-entities
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Marketplace/VendorCard.tsx
+   23:53  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Marketplace/VendorCard.tsx:23:53
+  21 |     // Distance logic (Mock)
+  22 |     const isSameState = vendor.locationState === userState;
+> 23 |     const distanceKm = isSameState ? 0 : Math.floor(Math.random() * 400) + 100;
+     |                                                     ^^^^^^^^^^^^^ Cannot call impure function
+  24 |     
+  25 |     // Cost Calculations
+  26 |     const equipmentCost = (vendor.pricePerKvaInverter * reqKva) +   react-hooks/purity
+  118:82  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react/no-unescaped-entities
+  118:91  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react/no-unescaped-entities
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Marketplace/VendorChatModal.tsx
+  30:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/theg/Documents/Projects/solarmvp/portfolio-solar-sizer/components/Marketplace/VendorChatModal.tsx:30:13
+  28 |             const initialText = `Hello! I'm interested in a ${result?.inverter.rating_kva || 5}kVA system. My estimated total load is ${result?.total_running_watts || 2000}W. Are you available to discuss a custom quote?`;
+  29 |             
+> 30 |             setMessages([
+     |             ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  31 |                 {
+  32 |                     id: "m1",
+  33 |                     sender: 'user',  react-hooks/set-state-in-effect
+
+✖ 23 problems (16 errors, 7 warnings)
+

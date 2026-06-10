@@ -1,5 +1,7 @@
+"use client";
+import { useState } from "react";
 import { Appliance } from "@/lib/validations/appliance";
-import { Minus, Plus, Fan, Tv, Laptop, Lightbulb, Zap, Smartphone, Refrigerator, WashingMachine, AirVent, Speaker, Mic } from "lucide-react";
+import { Minus, Plus, Fan, Tv, Laptop, Lightbulb, Zap, Smartphone, Refrigerator, WashingMachine, AirVent, Speaker } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 
@@ -34,6 +36,7 @@ const getIconBg = (label: string) => {
 };
 
 export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardProps) {
+    const [showAdvanced, setShowAdvanced] = useState(false);
 
     const handleQtyChange = (delta: number) => {
         const newQty = Math.max(0, appliance.quantity + delta);
@@ -70,7 +73,7 @@ export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardPr
 
 
     return (
-        <div className="group relative bg-white border-2 border-foreground p-5 shadow-hard rounded-lg hover:-translate-y-1 transition-transform duration-200">
+        <div className="group relative bg-white border-2 border-foreground p-5 shadow-hard rounded-lg hover:-translate-y-1 transition-transform duration-200 flex flex-col">
             {/* Header: Icon */}
             <div className="flex justify-between items-start mb-4">
                 <div className={cn("p-2 rounded border-2 border-foreground", getIconBg(appliance.label))}>
@@ -79,7 +82,7 @@ export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardPr
                 {/* Delete Button */}
                 <button
                     onClick={() => onRemove(appliance.id)}
-                    className="text-foreground/50 hover:text-red-600 hover:bg-red-50 p-1 rounded transition-colors"
+                    className="tour-step-remove text-foreground/50 hover:text-red-600 hover:bg-red-50 p-1 rounded transition-colors cursor-pointer"
                     title="Remove Load"
                 >
                     <div className="border-2 border-current rounded-full w-6 h-6 flex items-center justify-center font-bold">
@@ -88,47 +91,55 @@ export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardPr
                 </button>
             </div>
 
-            {/* Title (Editable) */}
+            {/* Title (Editable in advanced mode) */}
             <div className="mb-4">
-                <input
-                    type="text"
-                    value={appliance.label}
-                    onChange={handleLabelChange}
-                    className="text-xl font-bold uppercase font-display w-full bg-transparent border-b-2 border-transparent focus:border-foreground focus:outline-none placeholder-gray-400"
-                    placeholder="APPLIANCE NAME"
-                />
+                {showAdvanced ? (
+                    <input
+                        type="text"
+                        value={appliance.label}
+                        onChange={handleLabelChange}
+                        className="text-xl font-bold uppercase font-display w-full bg-transparent border-b-2 border-transparent focus:border-foreground focus:outline-none placeholder-gray-400"
+                        placeholder="APPLIANCE NAME"
+                    />
+                ) : (
+                    <h3 className="text-xl font-bold uppercase font-display w-full text-foreground truncate" title={appliance.label}>
+                        {appliance.label}
+                    </h3>
+                )}
             </div>
 
-            {/* Wattage Inputs Row */}
-            <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className="bg-foreground text-white p-2 rounded-sm flex flex-col items-center">
-                    <label className="text-[10px] uppercase font-bold text-white/70">Run Watts</label>
-                    <div className="flex items-center gap-1 w-full justify-center">
-                        <input
-                            type="number"
-                            value={appliance.watts}
-                            onChange={handleWattageChange}
-                            className="w-16 bg-transparent text-white border-b border-white/50 p-0 text-center text-sm font-bold focus:ring-0 focus:border-primary placeholder-white/50 focus:outline-none"
-                        />
-                        <span className="text-xs font-bold">W</span>
+            {/* Wattage Inputs Row (Hidden by default) */}
+            {showAdvanced && (
+                <div className="grid grid-cols-2 gap-3 mb-4 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="bg-foreground text-white p-2 rounded-sm flex flex-col items-center">
+                        <label className="text-[10px] uppercase font-bold text-white/70">Run Watts</label>
+                        <div className="flex items-center gap-1 w-full justify-center">
+                            <input
+                                type="number"
+                                value={appliance.watts}
+                                onChange={handleWattageChange}
+                                className="w-16 bg-transparent text-white border-b border-white/50 p-0 text-center text-sm font-bold focus:ring-0 focus:border-primary placeholder-white/50 focus:outline-none"
+                            />
+                            <span className="text-xs font-bold">W</span>
+                        </div>
+                    </div>
+                    <div className="bg-primary/20 text-foreground border-2 border-foreground p-2 rounded-sm flex flex-col items-center">
+                        <label className="text-[10px] uppercase font-bold text-foreground/70">Surge Watts</label>
+                        <div className="flex items-center gap-1 w-full justify-center">
+                            <input
+                                type="number"
+                                value={appliance.surge_watts}
+                                onChange={handleSurgeChange}
+                                className="w-16 bg-transparent text-foreground border-b border-foreground/50 p-0 text-center text-sm font-bold focus:ring-0 focus:border-foreground placeholder-foreground/50 focus:outline-none"
+                            />
+                            <span className="text-xs font-bold">W</span>
+                        </div>
                     </div>
                 </div>
-                <div className="bg-primary/20 text-foreground border-2 border-foreground p-2 rounded-sm flex flex-col items-center">
-                    <label className="text-[10px] uppercase font-bold text-foreground/70">Surge Watts</label>
-                    <div className="flex items-center gap-1 w-full justify-center">
-                        <input
-                            type="number"
-                            value={appliance.surge_watts}
-                            onChange={handleSurgeChange}
-                            className="w-16 bg-transparent text-foreground border-b border-foreground/50 p-0 text-center text-sm font-bold focus:ring-0 focus:border-foreground placeholder-foreground/50 focus:outline-none"
-                        />
-                        <span className="text-xs font-bold">W</span>
-                    </div>
-                </div>
-            </div>
+            )}
 
             {/* Controls Grid */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="tour-step-controls grid grid-cols-[3fr_2fr] gap-3 flex-grow">
 
                 {/* Qty Control */}
                 <div className="flex flex-col gap-1">
@@ -172,6 +183,14 @@ export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardPr
                     />
                 </div>
             </div>
+            
+            {/* Advanced Settings Toggle */}
+            <button 
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="tour-step-advanced mt-4 text-[10px] font-bold uppercase text-foreground/50 hover:text-primary tracking-widest flex items-center gap-1 self-start transition-colors cursor-pointer"
+            >
+                {showAdvanced ? "Hide Tech Specs" : "⚙️ Edit Tech Specs"}
+            </button>
         </div>
     );
 }

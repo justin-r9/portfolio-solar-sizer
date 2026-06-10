@@ -29,20 +29,19 @@ export default function Home() {
                 {/* Hero Section (Constrained) */}
                 <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 relative z-10">
                     <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold uppercase leading-tight md:leading-[0.9] tracking-tight mb-8">
-                        Calculate Your <br />
-                        <span className="bg-primary px-4 py-1 border-2 border-foreground shadow-hard transform -skew-x-6 inline-block text-foreground">Solar Power</span> <br />
-                        Needs With <br />
-                        Raw Precision.
+                        Size Your <br />
+                        <span className="bg-primary px-4 py-1 border-2 border-foreground shadow-hard transform -skew-x-6 inline-block text-foreground">Solar Needs</span> <br />
+                        & Get Quotes.
                     </h1>
                     <p className="text-xl md:text-2xl max-w-3xl mx-auto font-medium mb-12 border-l-4 border-primary pl-6 text-left md:text-center md:border-l-0 md:pl-0 text-foreground/80 font-body">
-                        The Iyidobi Sizer is a heavy-duty engine built for Nigerian homeowners and SMEs to determine exact inverter, battery, and panel requirements.
+                        The complete engine to determine exact inverter, battery, and panel requirements—and instantly connect with verified local distributors.
                     </p>
                 </div>
 
                 {/* System Status Bar (Centered) */}
                 <div className="w-full bg-foreground text-primary border-y-2 border-primary py-3 mb-20 overflow-hidden flex justify-center items-center px-4">
                     <div className="font-mono text-lg font-bold tracking-widest text-center whitespace-normal md:whitespace-nowrap">
-                        // SYSTEM STATUS: ONLINE // GRID: INDEPENDENT // FREQUENCY: 50HZ // UPTIME: 99.9% // LATENCY: 0MS
+                        {"// SYSTEM STATUS: ONLINE // GRID: INDEPENDENT // FREQUENCY: 50HZ // UPTIME: 99.9% // LATENCY: 0MS"}
                     </div>
                 </div>
 
@@ -95,9 +94,9 @@ export default function Home() {
                             <Check className="text-primary w-6 h-6" />
                         </div>
                         <div className="flex-grow">
-                            <h3 className="text-3xl font-bold uppercase mb-4 leading-none underline decoration-primary decoration-4 underline-offset-4">Get System Receipt</h3>
+                            <h3 className="text-3xl font-bold uppercase mb-4 leading-none underline decoration-primary decoration-4 underline-offset-4">Compare Vendors</h3>
                             <p className="text-lg font-medium leading-snug text-foreground/70 font-body">
-                                Receive a detailed breakdown of the exact inverter size, battery bank, and panels needed.
+                                Automatically route your calculated specs to our marketplace and compare exact installation quotes from vetted installers near you.
                             </p>
                         </div>
                         <div className="mt-8 border-t-2 border-dashed border-foreground/30 pt-4 flex justify-between items-end">

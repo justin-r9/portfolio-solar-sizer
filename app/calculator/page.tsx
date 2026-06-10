@@ -5,13 +5,16 @@ import { CalculatorProvider, useCalculator } from "@/hooks/useCalculator";
 import { ApplianceCard } from "@/components/Calculator/ApplianceCard";
 import { ResultsDash } from "@/components/Calculator/ResultsDash";
 import { PrintManifest } from "@/components/Calculator/PrintManifest";
-import { APPLIANCE_PRESETS } from "@/lib/presets";
-import { Plus, Download } from "lucide-react";
+import { ApplianceSelectorModal } from "@/components/Calculator/ApplianceSelectorModal";
+import { OnboardingTour } from "@/components/Calculator/OnboardingTour";
+import { Plus } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Appliance } from "@/lib/validations/appliance";
 
 function CalculatorApp() {
   const { state, dispatch } = useCalculator();
+  const [modalOpen, setModalOpen] = useState(false);
 
   // Auto-calculate when appliances change
   useEffect(() => {
@@ -35,6 +38,17 @@ function CalculatorApp() {
 
   return (
     <>
+      <OnboardingTour />
+      <ApplianceSelectorModal 
+        isOpen={modalOpen} 
+        onClose={() => setModalOpen(false)} 
+        onAdd={(appliances) => {
+          appliances.forEach(app => dispatch({ type: 'ADD_APPLIANCE', payload: app }));
+        }} 
+        onReplace={(appliances) => {
+          dispatch({ type: 'SET_APPLIANCES', payload: appliances });
+        }}
+      />
       <PrintManifest state={state} />
       <div className="min-h-screen bg-background flex flex-col overflow-x-hidden print:hidden">
         <StickyHeader />
@@ -55,63 +69,33 @@ function CalculatorApp() {
                 />
               ))}
 
-              {/* Load Template Card */}
-              <div className="group relative bg-surface border-2 border-dashed border-foreground p-5 rounded-lg flex flex-col items-center justify-center text-center hover:bg-white transition-colors min-h-[220px]">
-                <div className="w-12 h-12 bg-white border-2 border-foreground rounded-full flex items-center justify-center mb-3 shadow-hard-sm group-hover:shadow-hard group-hover:-translate-y-1 transition-all">
-                  <Download className="text-2xl" />
-                </div>
-                <h3 className="text-lg font-bold uppercase font-display mb-3">Load Template</h3>
-                <select
-                  className="bg-transparent border-2 border-foreground p-2 text-xs font-bold uppercase w-full cursor-pointer hover:bg-primary/10 transition-colors focus:ring-0 focus:outline-none"
-                  onChange={(e) => {
-                    const preset = APPLIANCE_PRESETS.find(p => p.label === e.target.value);
-                    if (preset) {
-                      dispatch({
-                        type: 'ADD_APPLIANCE',
-                        payload: {
-                          id: uuidv4(),
-                          category: preset.category,
-                          label: preset.label,
-                          watts: preset.watts,
-                          surge_watts: preset.surge_watts,
-                          quantity: 1,
-                          hours_per_day: 4
-                        }
-                      });
-                      e.target.value = ""; // Reset dropdown
-                    }
-                  }}
-                  value=""
-                >
-                  <option value="" disabled>Select Appliance...</option>
-                  {APPLIANCE_PRESETS.map(p => (
-                    <option key={p.label} value={p.label}>{p.label}</option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Add Custom Load Card */}
+              {/* Add Appliance Trigger Card */}
               <div
-                onClick={handleAddCustomLoad}
-                className="group relative bg-surface border-2 border-dashed border-foreground p-5 rounded-lg flex flex-col items-center justify-center text-center cursor-pointer hover:bg-white transition-colors min-h-[220px]"
+                onClick={() => setModalOpen(true)}
+                className="tour-step-add group relative bg-surface border-2 border-dashed border-foreground p-5 rounded-lg flex flex-col items-center justify-center text-center cursor-pointer hover:bg-white hover:border-solid transition-all min-h-[220px]"
               >
-                <div className="w-12 h-12 bg-white border-2 border-foreground rounded-full flex items-center justify-center mb-3 shadow-hard-sm group-hover:shadow-hard group-hover:-translate-y-1 transition-all">
-                  <Plus className="text-2xl" />
+                <div className="w-16 h-16 bg-primary border-2 border-foreground rounded-full flex items-center justify-center mb-4 shadow-hard group-hover:-translate-y-2 group-hover:shadow-hard-lg transition-all">
+                  <Plus className="text-3xl text-foreground" />
                 </div>
-                <h3 className="text-lg font-bold uppercase font-display">Add Custom<br />Load</h3>
+                <h3 className="text-xl font-bold uppercase font-display mb-2">Add Appliances</h3>
+                <p className="text-sm font-medium text-foreground/70">Pick a bundle or add individual items.</p>
               </div>
             </div>
 
-            <div className="mt-4 flex justify-center">
-              {/* Placeholder for View All Categories if needed, for now hidden as per request to remove categories */}
-              {/* <button className="text-sm font-bold uppercase underline decoration-2 decoration-primary underline-offset-4 hover:bg-primary/20 px-4 py-2 rounded">View All Categories</button> */}
+            <div className="mt-4 flex justify-end">
+              <button 
+                onClick={() => dispatch({ type: 'SET_APPLIANCES', payload: [] })} 
+                className="tour-step-clear text-xs font-bold uppercase underline decoration-2 decoration-red-500 text-red-600 underline-offset-4 hover:bg-red-50 px-4 py-2 rounded transition-colors cursor-pointer"
+              >
+                Clear All Appliances
+              </button>
             </div>
 
           </div>
 
           {/* Right Column: Results Dashboard */}
           <div className="lg:w-96 w-full flex-shrink-0">
-            <ResultsDash result={state.result} appliancesCount={state.appliances.length} />
+            <ResultsDash result={state.result} appliancesCount={state.appliances.length} appliances={state.appliances} />
           </div>
 
         </main>
@@ -121,9 +105,5 @@ function CalculatorApp() {
 }
 
 export default function Home() {
-  return (
-    <CalculatorProvider>
-      <CalculatorApp />
-    </CalculatorProvider>
-  );
+  return <CalculatorApp />;
 }

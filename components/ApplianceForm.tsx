@@ -40,7 +40,7 @@ export function ApplianceForm({ onAdd }: ApplianceFormProps) {
         const newAppliance: Appliance = {
             id: uuidv4(),
             label: formData.label,
-            category: formData.category as any,
+            category: formData.category as Appliance['category'],
             watts: Number(formData.watts),
             surge_watts: Number(formData.surge_watts),
             quantity: Number(formData.quantity),
@@ -81,7 +81,7 @@ export function ApplianceForm({ onAdd }: ApplianceFormProps) {
                         label="Category"
                         options={categories}
                         value={formData.category}
-                        onChange={e => setFormData({ ...formData, category: e.target.value as any })}
+                        onChange={e => setFormData({ ...formData, category: e.target.value as Appliance['category'] })}
                     />
                 </div>
 

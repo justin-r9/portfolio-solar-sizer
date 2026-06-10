@@ -18,8 +18,8 @@
 
 ## ✨ Key Features
 
-### 1. Zero-Footprint Architecture
-The application runs entirely in **transient memory**. No database, no `localStorage`, no cookies. This ensures absolute privacy on shared devices and seamless session resets.
+### 1. Progressive Disclosure UI
+The application uses visual models, bundles, and plain-English translations to simplify complex electrical calculations for the average consumer, hiding advanced wattages behind a toggle.
 
 ### 2. "Ghost Receipt" Print Strategy 🖨️
 Press `Ctrl+P` to witness the transformation. The vibrant, Neo-Brutalist UI vanishes, replaced by a **Stark Engineering Manifest**. This print-optimized view serves as an official technical specification suitable for installation quotes.
@@ -74,4 +74,4 @@ Aesthetic directive: *"Don't make it look like a startup. Make it look like a ge
 The goal was to engineer a high-precision, industrial-grade solar load calculator for the Nigerian market that eliminates the need for technical consultation calls by empowering users to accurately size inverters, batteries, and panels themselves.
 
 **Constraint:**
-The tool needed to function entirely in transient memory (zero database or localStorage) for privacy on shared devices, while generating an official "Engineering Manifest" via a custom print-to-PDF styling engine.
+The tool needed to simplify extreme technical requirements (surge ratios, C-Rates) into plain English, while still generating an official "Engineering Manifest" via a custom print-to-PDF styling engine.
