@@ -81,7 +81,7 @@ export default function MarketplacePage() {
                         </p>
                     </div>
 
-                    <div className="tour-step-location bg-white border-2 border-foreground p-3 shadow-hard-sm flex items-center gap-3">
+                    <div className="tour-step-location bg-white border-2 border-foreground p-3 shadow-hard-sm flex items-center gap-3 w-fit self-start md:self-auto">
                         <MapPin className="w-5 h-5 text-primary" />
                         <div className="flex flex-col">
                             <label className="text-[10px] font-bold uppercase text-foreground/50">Delivery Location</label>

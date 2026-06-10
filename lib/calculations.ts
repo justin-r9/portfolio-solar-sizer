@@ -6,20 +6,20 @@ export interface SystemResult {
     total_daily_wh: number;
     inverter: {
         rating_kva: number;
-        voltage: 24 | 48;
+        voltage: number;
         type: string;
         rationale: string;
     };
     battery: {
-        total_capacity_ah: number;  // @ 12V equivalent
+        total_capacity_ah: number;
         count: number;
-        voltage: 12;
-        rating_ah: 200;
+        voltage: number;
+        rating_ah: number;
         rationale: string;
     };
     panels: {
         count: number;
-        rating_w: 450;
+        rating_w: number;
         total_w: number;
         rationale: string;
     };
@@ -66,71 +66,93 @@ export function calculateSystemSize(appliances: Appliance[]): SystemResult {
     // C. Final Selection
     const required_kva = Math.max(va_continuous, va_surge) / 1000;
 
-    const standard_sizes_kva = [1, 2.5, 3.5, 5, 7.5, 10, 15];
+    const standard_sizes_kva = [0.3, 0.5, 0.8, 1, 1.5, 2, 2.5, 3.5, 5, 7.5, 10, 15];
     // Find first size >= required_kva
     const recommended_kva = standard_sizes_kva.find(k => k >= required_kva) || 15;
 
-    const system_voltage: 24 | 48 = recommended_kva >= 5 ? 48 : 24;
+    let system_voltage: number = 12;
+    if (recommended_kva >= 5) system_voltage = 48;
+    else if (recommended_kva >= 1.5) system_voltage = 24;
+    else system_voltage = 12;
 
-    const inverter_rationale = `Continuous Load: ${(va_continuous / 1000).toFixed(2)}kVA\nSurge Requirement: ${(va_surge / 1000).toFixed(2)}kVA (Based on ${estimated_surge_load}W peak)\nSelected ${recommended_kva}kVA to satisfy both.`;
+    const inverter_rationale = `Continuous Load: ${(va_continuous / 1000).toFixed(2)}kVA\nSurge Requirement: ${(va_surge / 1000).toFixed(2)}kVA (Based on ${estimated_surge_load}W peak)\nSelected ${recommended_kva}kVA (${system_voltage}V) to satisfy both.`;
 
     // ------------------------------------------------------------------------
-    // 2. BATTERY BANK SIZING (Hybrid Constraint Method)
+    // 2. BATTERY BANK SIZING (Dynamic Tiering Method)
     // ------------------------------------------------------------------------
 
     // Global Constants
-    const BATTERY_VOLTAGE = 12;
-    const BATTERY_AH = 200;
-    const DOD = 0.5; // Lead Acid
+    const DOD = 0.5; // Lead Acid / Deep Cycle standard
     const INVERTER_EFFICIENCY = 0.85;
-    const C_RATE_LIMIT = 0.2; // Max 40A per string
+    const C_RATE_LIMIT = 0.2; // Max discharge rate per string
 
     // A. Energy Capacity Requirement
     const total_daily_wh = appliances.reduce((sum, app) => sum + (app.watts * app.quantity * app.hours_per_day), 0);
-    // Formula: Total_Daily_Wh / (Battery_Voltage * Battery_Ah * DoD)
-    // This gives number of 12V batteries needed for energy
-    const required_batteries_energy = total_daily_wh / (BATTERY_VOLTAGE * BATTERY_AH * DOD);
+    
+    const string_size = system_voltage / 12; // Number of 12V batteries in series
+    
+    let selected_battery_ah = 200;
+    let final_battery_count = 0;
+    let battery_rationale = "";
 
-    // B. Discharge Amperage Requirement
-    // 1. Load Amps = (Total_Watts / System_Voltage) / Inverter_Efficiency
-    const load_amps = (total_running_watts / system_voltage) / INVERTER_EFFICIENCY;
+    const battery_sizes_ah = [18, 40, 65, 100, 150, 200, 220];
 
-    // 2. Max String Amps = Battery_Ah * C_Rate_Limit
-    const max_string_amps = BATTERY_AH * C_RATE_LIMIT;
-
-    // 3. Parallel Strings Needed
-    const parallel_strings = Math.ceil(load_amps / max_string_amps);
-
-    // 4. Total Batteries (Amps) = Parallel_Strings * (System_Voltage / 12)
-    const batteries_per_string = system_voltage / 12;
-    const required_batteries_amps = parallel_strings * batteries_per_string;
-
-    // C. Final Selection
-    let final_battery_count = Math.ceil(Math.max(required_batteries_energy, required_batteries_amps));
-
-    // Force Multiples of String Count
-    // For 24V, multiple of 2. For 48V, multiple of 4.
-    const string_size = system_voltage / 12; // 2 or 4
-    if (final_battery_count % string_size !== 0) {
-        final_battery_count += (string_size - (final_battery_count % string_size));
+    for (const ah of battery_sizes_ah) {
+        // 1. Energy requirement in terms of number of strings of this Ah
+        const energy_wh_per_string = system_voltage * ah * DOD;
+        const required_strings_energy = total_daily_wh > 0 ? Math.ceil(total_daily_wh / energy_wh_per_string) : 0;
+        
+        // 2. Amp requirement
+        const load_amps = total_running_watts > 0 ? (total_running_watts / system_voltage) / INVERTER_EFFICIENCY : 0;
+        const max_string_amps = ah * C_RATE_LIMIT;
+        const required_strings_amps = load_amps > 0 ? Math.ceil(load_amps / max_string_amps) : 0;
+        
+        const parallel_strings = Math.max(required_strings_energy, required_strings_amps, 1);
+        
+        // If this battery size requires <= 2 parallel strings, or it's the largest battery available
+        if (parallel_strings <= 2 || ah === 220) {
+            selected_battery_ah = ah;
+            final_battery_count = parallel_strings * string_size;
+            if (total_daily_wh === 0 && total_running_watts === 0) final_battery_count = 0;
+            
+            battery_rationale = `Energy Needs: ${(total_daily_wh / energy_wh_per_string).toFixed(1)} strings\nAmperage Needs: ${(load_amps / max_string_amps).toFixed(1)} strings (${load_amps.toFixed(1)}A load vs ${max_string_amps}A limit/string)\nSelected ${final_battery_count} units of 12V ${ah}Ah (${parallel_strings} parallel string(s) of ${string_size} in series).`;
+            break;
+        }
     }
-    // Min constraint (at least one string) happens naturally via checks, but good to ensure
-    if (final_battery_count < string_size) final_battery_count = string_size;
-
-    const battery_rationale = `Energy Needs: ${required_batteries_energy.toFixed(1)} batteries\nAmperage Needs: ${required_batteries_amps.toFixed(1)} batteries (${load_amps.toFixed(1)}A load vs ${max_string_amps}A limit/string)\nSelected ${final_battery_count} units (Multiple of ${string_size} for ${system_voltage}V).`;
 
     // ------------------------------------------------------------------------
-    // 3. SOLAR ARRAY SIZING (Recovery Method)
+    // 3. SOLAR ARRAY SIZING (Dynamic Panel Method)
     // ------------------------------------------------------------------------
     // Formula: (Total_Daily_Wh * Recovery_Factor) / (Peak_Sun_Hours * Panel_Watts)
     const RECOVERY_FACTOR = 1.5;
     const PEAK_SUN_HOURS = 4.5;
-    const PANEL_WATTS = 450;
+    
+    const panel_sizes_w = [100, 150, 200, 250, 300, 400, 450, 550, 600];
+    
+    let selected_panel_w = 450;
+    let panel_count = 0;
+    let solar_rationale = "";
 
-    const panel_count_raw = (total_daily_wh * RECOVERY_FACTOR) / (PEAK_SUN_HOURS * PANEL_WATTS);
-    const panel_count = Math.ceil(panel_count_raw);
+    const target_generation_wh = total_daily_wh * RECOVERY_FACTOR;
+    const required_total_panel_w = target_generation_wh / PEAK_SUN_HOURS;
 
-    const solar_rationale = `Daily Load: ${(total_daily_wh / 1000).toFixed(1)}kWh\nTarget Generation: ${((total_daily_wh * RECOVERY_FACTOR) / 1000).toFixed(1)}kWh (1.5x factor)\nRequires ${panel_count_raw.toFixed(1)} panels @ 450W with 4.5 sun hours.`;
+    for (const w of panel_sizes_w) {
+        const count = required_total_panel_w > 0 ? Math.ceil(required_total_panel_w / w) : 0;
+        // If the count is reasonable (<= 4) or it's the biggest panel
+        if (count <= 4 || w === 600) {
+            selected_panel_w = w;
+            panel_count = count;
+            
+            // Ensure at least 1 panel if there's any load, even if daily Wh is extremely small
+            if (panel_count === 0 && total_running_watts > 0) {
+                panel_count = 1;
+                selected_panel_w = 100;
+            }
+            
+            solar_rationale = `Daily Load: ${(total_daily_wh / 1000).toFixed(1)}kWh\nTarget Generation: ${(target_generation_wh / 1000).toFixed(1)}kWh (1.5x factor)\nRequires ${(required_total_panel_w / w).toFixed(1)} panels @ ${selected_panel_w}W with 4.5 sun hours.`;
+            break;
+        }
+    }
 
     return {
         total_running_watts,
@@ -143,28 +165,16 @@ export function calculateSystemSize(appliances: Appliance[]): SystemResult {
             rationale: inverter_rationale
         },
         battery: {
-            total_capacity_ah: final_battery_count * 200, // Total Ah if parallel... strictly speaking layout dependent, but total capacity is count * 200 for calculation? No, total capacity of bank.
-            // Actually, Total Capacity Ah usually refers to the bank size.
-            // If 4 batteries 200Ah 12V.
-            // 24V system -> 2 series, 2 parallel. -> 24V @ 400Ah.
-            // 48V system -> 4 series, 1 parallel -> 48V @ 200Ah.
-            // Let's stick to simple count for display or aggregate energy. 
-            // The previous code returned `battery_count * 200` which implies summing all batteries? 
-            // Let's return total count and standard rating.
-            // To be precise with "Total Capacity Ah" for the bank:
-            // parallel_strings * 200.
-            // We calculated `final_battery_count`.
-            // `parallel_strings_actual = final_battery_count / string_size`.
-            // `total_bank_ah = parallel_strings_actual * 200`.
+            total_capacity_ah: (final_battery_count / string_size) * selected_battery_ah, // Total Ah of the bank (parallel strings * unit Ah)
             count: final_battery_count,
             voltage: 12, // Individual battery voltage
-            rating_ah: 200,
+            rating_ah: selected_battery_ah,
             rationale: battery_rationale
         },
         panels: {
             count: panel_count,
-            rating_w: 450,
-            total_w: panel_count * 450,
+            rating_w: selected_panel_w,
+            total_w: panel_count * selected_panel_w,
             rationale: solar_rationale
         }
     };

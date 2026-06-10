@@ -106,6 +106,7 @@ export function MarketplaceTour() {
         showProgress: true,
         showSkipButton: true,
         disableOverlayClose: true,
+        scrollOffset: 120,
         styles: tourStyles,
     };
 

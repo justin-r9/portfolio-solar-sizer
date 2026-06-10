@@ -147,17 +147,17 @@ export function ResultsDash({ result, appliancesCount, appliances }: ResultsDash
                     <div className="grid grid-cols-2 gap-3">
                         <button
                             onClick={() => setShowLogic(!showLogic)}
-                            className="w-full bg-surface border-2 border-foreground text-foreground py-3 font-bold uppercase tracking-wider hover:bg-white transition-colors shadow-hard-sm active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-2 group cursor-pointer text-sm"
+                            className="w-full bg-surface border-2 border-foreground text-foreground py-3 font-bold uppercase tracking-wider hover:bg-white transition-colors shadow-hard-sm active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-1 sm:gap-2 group cursor-pointer text-xs sm:text-sm whitespace-nowrap"
                         >
-                            <Info className="w-4 h-4" />
+                            <Info className="w-4 h-4 shrink-0" />
                             {showLogic ? "Hide Logic" : "Show Logic"}
                         </button>
 
                         <button
                             onClick={handlePrint}
-                            className="w-full py-3 bg-foreground text-white font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors shadow-hard-sm active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-2 group cursor-pointer text-sm"
+                            className="w-full py-3 bg-foreground text-white font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors shadow-hard-sm active:translate-y-[2px] active:translate-x-[2px] active:shadow-none flex items-center justify-center gap-1 sm:gap-2 group cursor-pointer text-xs sm:text-sm whitespace-nowrap"
                         >
-                            <Printer className="w-4 h-4" /> Print Results
+                            <Printer className="w-4 h-4 shrink-0" /> Print
                         </button>
                         <button
                             onClick={handleSave}
