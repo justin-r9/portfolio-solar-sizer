@@ -11,7 +11,7 @@ export function StickyHeader() {
                         <Zap className="text-foreground w-6 h-6 fill-current" />
                     </div>
                     <h1 className="text-2xl font-bold tracking-tight uppercase font-display">
-                        Iyidobi <span className="bg-foreground text-primary px-1">Sizer</span>{" "}
+                        Gorosei <span className="bg-foreground text-primary px-1">Sizer</span>{" "}
                         <span className="text-sm font-normal ml-1 opacity-70 font-body">v1.0</span>
                     </h1>
                 </Link>
@@ -21,7 +21,7 @@ export function StickyHeader() {
                     </Link>
                     <button 
                         onClick={() => {
-                            localStorage.removeItem('iyidobi_tour_seen');
+                            localStorage.removeItem('gorosei_tour_seen');
                             window.location.href = '/calculator';
                         }}
                         className="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-1 cursor-pointer"

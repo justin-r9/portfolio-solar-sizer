@@ -15,7 +15,7 @@ export default function Home() {
                         <Zap className="text-foreground w-6 h-6 fill-current" />
                     </div>
                     <h1 className="text-2xl font-bold tracking-tight uppercase font-display">
-                        Iyidobi <span className="bg-foreground text-primary px-1">Sizer</span>
+                        Gorosei <span className="bg-foreground text-primary px-1">Sizer</span>
                     </h1>
                 </Link>
                 <div className="hidden md:block font-bold bg-foreground text-primary px-3 py-1 rounded-sm text-sm tracking-widest uppercase">
@@ -153,7 +153,7 @@ export default function Home() {
                     <div className="flex flex-col items-start">
                         <div className="flex items-center gap-2 mb-2">
                             <Zap className="text-primary w-5 h-5 fill-current" />
-                            <span className="font-bold text-xl uppercase tracking-widest">Iyidobi Systems</span>
+                            <span className="font-bold text-xl uppercase tracking-widest">Gorosei Systems</span>
                         </div>
                         <p className="text-xs text-gray-400 font-mono max-w-xs">
                             ENUGU, NG
@@ -162,10 +162,10 @@ export default function Home() {
                     <div className="flex gap-8 text-sm font-mono text-gray-300">
                         <span className="border-b border-transparent hover:border-primary cursor-pointer hover:text-primary transition-colors">DISCLAIMER</span>
                         <span className="border-b border-transparent hover:border-primary cursor-pointer hover:text-primary transition-colors">SAFETY PROTOCOLS</span>
-                        <a href="https://www.iyidobi.com/contact" target="_blank" rel="noopener noreferrer" className="border-b border-transparent hover:border-primary cursor-pointer hover:text-primary transition-colors">CONTACT ENGINEER</a>
+                        <a href="https://www.gorosei.com/contact" target="_blank" rel="noopener noreferrer" className="border-b border-transparent hover:border-primary cursor-pointer hover:text-primary transition-colors">CONTACT ENGINEER</a>
                     </div>
                     <div className="text-xs text-gray-500 font-mono">
-                        © 2026 IYIDOBI. ALL RIGHTS RESERVED.
+                        © 2026 GOROSEI. ALL RIGHTS RESERVED.
                     </div>
                 </div>
                 {/* Corner Detail */}

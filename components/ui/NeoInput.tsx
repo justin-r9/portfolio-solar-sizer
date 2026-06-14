@@ -19,7 +19,7 @@ const NeoInput = React.forwardRef<HTMLInputElement, InputProps>(
                 <input
                     type={type}
                     className={cn(
-                        "flex h-12 w-full border-2 border-foreground bg-surface px-3 py-2 text-sm font-bold placeholder:text-muted-foreground focus-visible:outline-none focus-visible:bg-yellow-50 disabled:cursor-not-allowed disabled:opacity-50 transition-colors tabular-nums",
+                        "flex h-12 w-full border-2 border-foreground bg-surface px-3 py-2 text-base font-bold placeholder:text-muted-foreground focus-visible:outline-none focus-visible:bg-yellow-50 disabled:cursor-not-allowed disabled:opacity-50 transition-colors tabular-nums",
                         error ? "border-secondary bg-red-50" : "",
                         className
                     )}

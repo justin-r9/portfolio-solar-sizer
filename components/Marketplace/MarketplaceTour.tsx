@@ -6,10 +6,10 @@ export function MarketplaceTour() {
     const [run, setRun] = useState(false);
 
     useEffect(() => {
-        const hasSeenTour = localStorage.getItem('iyidobi_marketplace_tour_seen');
+        const hasSeenTour = localStorage.getItem('gorosei_marketplace_tour_seen');
         if (!hasSeenTour) {
             setTimeout(() => setRun(true), 0);
-            localStorage.setItem('iyidobi_marketplace_tour_seen', 'true');
+            localStorage.setItem('gorosei_marketplace_tour_seen', 'true');
         }
     }, []);
 
@@ -106,7 +106,7 @@ export function MarketplaceTour() {
         showProgress: true,
         showSkipButton: true,
         disableOverlayClose: true,
-        scrollOffset: 120,
+        scrollOffset: 250,
         styles: tourStyles,
     };
 

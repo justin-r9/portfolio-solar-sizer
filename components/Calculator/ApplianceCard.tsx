@@ -118,7 +118,7 @@ export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardPr
                                 type="number"
                                 value={appliance.watts}
                                 onChange={handleWattageChange}
-                                className="w-16 bg-transparent text-white border-b border-white/50 p-0 text-center text-sm font-bold focus:ring-0 focus:border-primary placeholder-white/50 focus:outline-none"
+                                className="w-16 bg-transparent text-white border-b border-white/50 p-0 text-center text-base font-bold focus:ring-0 focus:border-primary placeholder-white/50 focus:outline-none"
                             />
                             <span className="text-xs font-bold">W</span>
                         </div>
@@ -130,7 +130,7 @@ export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardPr
                                 type="number"
                                 value={appliance.surge_watts}
                                 onChange={handleSurgeChange}
-                                className="w-16 bg-transparent text-foreground border-b border-foreground/50 p-0 text-center text-sm font-bold focus:ring-0 focus:border-foreground placeholder-foreground/50 focus:outline-none"
+                                className="w-16 bg-transparent text-foreground border-b border-foreground/50 p-0 text-center text-base font-bold focus:ring-0 focus:border-foreground placeholder-foreground/50 focus:outline-none"
                             />
                             <span className="text-xs font-bold">W</span>
                         </div>
@@ -153,7 +153,7 @@ export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardPr
                         </button>
                         <input
                             type="number"
-                            className="w-full text-center border-none p-1 bg-transparent focus:ring-0 font-bold h-full appearance-none focus:outline-none"
+                            className="w-full text-center border-none p-1 bg-transparent focus:ring-0 font-bold h-full appearance-none focus:outline-none text-base"
                             min="0"
                             value={appliance.quantity}
                             onChange={(e) => {
@@ -175,7 +175,7 @@ export function ApplianceCard({ appliance, onUpdate, onRemove }: ApplianceCardPr
                     <label className="text-xs font-bold uppercase text-gray-600">Hrs/Day</label>
                     <input
                         type="number"
-                        className="w-full border-2 border-foreground bg-background focus:bg-white p-1 px-2 focus:ring-0 font-bold text-center h-9 focus:outline-none"
+                        className="w-full border-2 border-foreground bg-background focus:bg-white p-1 px-2 focus:ring-0 font-bold text-center h-9 focus:outline-none text-base"
                         min="0"
                         max="24"
                         value={appliance.hours_per_day}

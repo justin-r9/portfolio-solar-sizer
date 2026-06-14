@@ -22,7 +22,7 @@ export default function SavedQuotesPage() {
     const router = useRouter();
 
     useEffect(() => {
-        const savedStr = localStorage.getItem('iyidobi_saved_quotes');
+        const savedStr = localStorage.getItem('gorosei_saved_quotes');
         if (savedStr) {
             try {
                 const parsed = JSON.parse(savedStr);
@@ -36,7 +36,7 @@ export default function SavedQuotesPage() {
     const handleDelete = (id: string) => {
         const updated = quotes.filter(q => q.id !== id);
         setQuotes(updated);
-        localStorage.setItem('iyidobi_saved_quotes', JSON.stringify(updated));
+        localStorage.setItem('gorosei_saved_quotes', JSON.stringify(updated));
     };
 
     const handleLoad = (quote: SavedQuote) => {

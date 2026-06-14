@@ -35,7 +35,7 @@ export function ResultsDash({ result, appliancesCount, appliances }: ResultsDash
     const handleSave = () => {
         if (!result || appliances.length === 0) return;
         try {
-            const savedStr = localStorage.getItem('iyidobi_saved_quotes');
+            const savedStr = localStorage.getItem('gorosei_saved_quotes');
             const quotes = savedStr ? JSON.parse(savedStr) : [];
             const newQuote = {
                 id: Date.now().toString(),
@@ -45,7 +45,7 @@ export function ResultsDash({ result, appliancesCount, appliances }: ResultsDash
                 appliances
             };
             quotes.push(newQuote);
-            localStorage.setItem('iyidobi_saved_quotes', JSON.stringify(quotes));
+            localStorage.setItem('gorosei_saved_quotes', JSON.stringify(quotes));
             alert('Quote saved successfully! You can view it from the Saved Quotes menu.');
         } catch (e) {
             console.error('Failed to save quote', e);

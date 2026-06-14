@@ -1,4 +1,4 @@
-# Iyidobi System Sizer ⚡
+# Gorosei System Sizer ⚡
 
 > **Industrial-Grade Solar Load Calculator**
 >
@@ -50,8 +50,8 @@ Aesthetic directive: *"Don't make it look like a startup. Make it look like a ge
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/YOUR_USERNAME/iyidobi-solar-sizer.git
-    cd iyidobi-solar-sizer
+    git clone https://github.com/YOUR_USERNAME/gorosei-solar-sizer.git
+    cd gorosei-solar-sizer
     ```
 
 2.  **Install dependencies:**

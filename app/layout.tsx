@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "The Iyidobi System Sizer",
+  title: "The Gorosei System Sizer",
   description: "Professional Solar Load Calculator",
 };
 

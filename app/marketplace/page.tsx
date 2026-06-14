@@ -69,6 +69,19 @@ export default function MarketplacePage() {
 
             <main className="flex-grow w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
                 
+                {/* Warning Box */}
+                <div className="bg-red-500 border-4 border-foreground p-4 shadow-hard flex items-start gap-4">
+                    <div className="bg-white border-2 border-foreground p-1 shrink-0">
+                        <span className="text-red-500 font-black text-2xl px-2">!</span>
+                    </div>
+                    <div>
+                        <h2 className="text-white font-black uppercase font-display tracking-widest mb-1 text-xl">Test Mode Active</h2>
+                        <p className="text-white font-bold text-sm">
+                            The prices shown below are NOT reflective of true world prices. They are placeholders for this Minimum Viable Product demonstration.
+                        </p>
+                    </div>
+                </div>
+
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>

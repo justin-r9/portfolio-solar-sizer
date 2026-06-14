@@ -103,7 +103,7 @@ export function CalculatorProvider({ children }: { children: ReactNode }) {
     // Load from localStorage on mount
     useEffect(() => {
         try {
-            const saved = localStorage.getItem('iyidobi_appliances');
+            const saved = localStorage.getItem('gorosei_appliances');
             if (saved) {
                 const appliances = JSON.parse(saved);
                 if (Array.isArray(appliances) && appliances.length > 0) {
@@ -120,7 +120,7 @@ export function CalculatorProvider({ children }: { children: ReactNode }) {
     // Save to localStorage whenever appliances change
     useEffect(() => {
         try {
-            localStorage.setItem('iyidobi_appliances', JSON.stringify(state.appliances));
+            localStorage.setItem('gorosei_appliances', JSON.stringify(state.appliances));
         } catch (e) {
             console.error("Failed to save appliances to local storage", e);
         }

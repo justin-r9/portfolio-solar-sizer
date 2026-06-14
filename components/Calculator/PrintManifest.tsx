@@ -24,7 +24,7 @@ export function PrintManifest({ state }: PrintManifestProps) {
             {/* Header */}
             <div className="border-b-4 border-black pb-4 mb-8 flex justify-between items-end">
                 <div>
-                    <h1 className="text-4xl font-black uppercase tracking-tighter leading-none">Iyidobi<br />System Sizer</h1>
+                    <h1 className="text-4xl font-black uppercase tracking-tighter leading-none">Gorosei<br />System Sizer</h1>
                     <span className="text-xs font-bold uppercase tracking-[0.2em] mt-2 block">Official Manifest // Engineering Grade</span>
                 </div>
                 <div className="text-right">

@@ -7,10 +7,10 @@ export function OnboardingTour() {
 
     useEffect(() => {
         // Only run on client, and only if not seen before
-        const hasSeenTour = localStorage.getItem('iyidobi_tour_seen');
+        const hasSeenTour = localStorage.getItem('gorosei_tour_seen');
         if (!hasSeenTour) {
             setTimeout(() => setRun(true), 0);
-            localStorage.setItem('iyidobi_tour_seen', 'true');
+            localStorage.setItem('gorosei_tour_seen', 'true');
         }
     }, []);
 
@@ -20,7 +20,7 @@ export function OnboardingTour() {
 
         if (finishedStatuses.includes(status)) {
             setRun(false);
-            localStorage.setItem('iyidobi_tour_seen', 'true');
+            localStorage.setItem('gorosei_tour_seen', 'true');
         }
     };
 
@@ -30,7 +30,7 @@ export function OnboardingTour() {
             content: (
                 <div className="text-left font-body">
                     <h3 className="font-bold text-lg uppercase font-display mb-2">Welcome!</h3>
-                    <p className="text-sm">Welcome to the Iyidobi Sizer! Let&apos;s build your solar system in 3 easy steps. No electrical knowledge required.</p>
+                    <p className="text-sm">Welcome to the Gorosei Sizer! Let&apos;s build your solar system in 3 easy steps. No electrical knowledge required.</p>
                 </div>
             ),
             placement: 'center',
