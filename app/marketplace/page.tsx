@@ -77,7 +77,7 @@ export default function MarketplacePage() {
                     <div>
                         <h2 className="text-white font-black uppercase font-display tracking-widest mb-1 text-xl">Test Mode Active</h2>
                         <p className="text-white font-bold text-sm">
-                            The prices shown below are NOT reflective of true world prices. They are placeholders for this Minimum Viable Product demonstration.
+                            The prices shown below are NOT reflective of true world prices. They are placeholders for this prototype demonstration.
                         </p>
                     </div>
                 </div>

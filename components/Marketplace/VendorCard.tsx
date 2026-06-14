@@ -97,7 +97,7 @@ export function VendorCard({ vendor, result, userState, onChat }: VendorCardProp
             </div>
             
             <button 
-                onClick={() => alert('MVP: Proceeding to checkout flow...')}
+                onClick={() => alert('Prototype: Proceeding to checkout flow...')}
                 className="w-full bg-primary text-foreground py-4 font-bold uppercase tracking-wider hover:bg-yellow-400 transition-colors border-t-2 border-foreground flex items-center justify-center gap-2 group cursor-pointer"
             >
                 <ShoppingCart className="w-5 h-5 group-hover:scale-110 transition-transform" /> Proceed to Checkout
